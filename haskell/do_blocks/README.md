@@ -1,29 +1,26 @@
 # "Simple" Haskell Programs
 
-The follow programs show some "simple" programs that written in Haskell that
-would appear it the beginning of a programming course using a language like
-Python or C.
+Here we show some "simple" programs that would appear at the beginning of a
+programming course using a language like Python or C. But they are not so simple
+in Haskell!
 
-Doing input/output and sequencing operations in Haskell is different from
-languages like Python and C because Haskell uses pure functions and immutable
-data. Recall that a pure function is a function that does not have any side
-effects (like printing to the screen), and always returns the same output for
-the same input.
+The problem is that Haskell promises that all functions are pure, i.e. that
+given the same input, a function will *always* return the same output (and not
+have any other side effects, like printing to the screen or modifying global
+variables).
 
-For example, imagine you have a Haskell function `getStringFromUser`. What value
-does it return? It *cannot* return a `String` because, according to the rules of
-pure functions, it must always return the same output for the same input. But
-then it would be useless in practice because it almost always returns a
-different value (i.e. whatever the user types).
+Imagine a Haskell function called `readChar` that reads one character from the
+keyboard typed by the user. While it's type could be `readChar :: Char`, it
+cannot be pure because the user could type any character, i.e. it doesn't always
+return the same input.
 
-Dealing with I/O and sequencing operations in purely functions languages is a
-significant challenge. Haskell solves this by using a special type called `IO`
-that represents a computation that can have side effects. Essentially, functions
-that return `IO` values are not pure functions, and can do computations with
-side effects.
+Things like I/O and random numbers --- operations that are fundamentally impure
+--- present a challenge for Haskell. Most other languages just bite the bullet
+and allow them. e.g. this is what LISP does. But Haskell has a very different
+strategy: it allows impure calculations using a special type called `IO`. 
 
-The following example programs show some simple and practical programs that
-demonstrate these concepts.
+In practice, `IO` types are usually used inside do-blocks. The following
+examples show some programs that demonstrate these this.
 
 - [helloWorld.hs](helloWorld.hs): prints "Hello, World!" to the console
 - [greetUser.hs](greetUser.hs): asks the user for their name and greets them
