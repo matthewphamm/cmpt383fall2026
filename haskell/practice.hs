@@ -34,6 +34,12 @@ mymaximum [x] = x
 mymaximum (x:xs) = if x > m then x else m
                    where m = mymaximum xs
 
+mymin :: Ord a => [a] -> a
+mymin [] = undefined
+mymin [x] = x
+mymin (x:xs) = if x < m then x else m
+                   where m = mymin xs
+
 -- 2. returns the number of times x appears in a list
 -- e.g. count 'a' "banana" = 3, count 5 [1,2,3] = 0
 count :: Eq a => a -> [a] -> Int
